@@ -1,4 +1,4 @@
-import { IBanner, IService } from "@/types";
+import { IBanner, IMenuItem, IService } from "@/types";
 import { Colors } from "./Colors";
 
 // ✅ Multiple Start Points
@@ -162,7 +162,7 @@ const DummyServices: IService[] = [
   },
 ];
 
-const Profile1Menu = [
+const Profile1Menu: IMenuItem[] = [
   {
     title: "Your bookings",
     icon: require("@/assets/images/icons/booking.png"),
@@ -181,7 +181,7 @@ const Profile1Menu = [
   },
 ];
 
-const Profile2Menu = [
+const Profile2Menu: IMenuItem[] = [
   {
     title: "About us",
     icon: require("@/assets/images/icons/info.png"),
@@ -210,5 +210,6 @@ export {
   Profile1Menu,
   Profile2Menu,
   SearchPlaceHolder,
-  startPoints,
+  startPoints
 };
+

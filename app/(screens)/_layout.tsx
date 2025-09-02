@@ -8,6 +8,7 @@ const AuthLayout = () => {
       screenOptions={{
         headerShown: false,
         statusBarBackgroundColor: Colors.BG,
+        animation:"ios_from_right"
       }}
     >
       <Stack.Screen name="Profile" />

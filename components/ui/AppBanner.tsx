@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   },
   subCta: {
     position: "absolute",
-    top: RFValue(-10),
+    top: RFValue(-40),
     right: RFValue(-5),
     width: "40%",
     alignItems: "center",

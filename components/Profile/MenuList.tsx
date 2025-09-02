@@ -1,14 +1,16 @@
 import { Colors } from "@/constants/Colors";
+import { useAuthStore } from "@/store/authStore";
+import { IMenuItem } from "@/types";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
 import {
-    Image,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-    ViewStyle,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from "react-native";
 import { RFValue } from "react-native-responsive-fontsize";
 
@@ -31,8 +33,13 @@ const SectionedListCard: React.FC<Props> = ({
   options,
   containerStyle,
 }) => {
-  const handleOnPress = (path: string) => {
-    return router.navigate(path as any);
+  const { user, setUser, logOut } = useAuthStore();
+  const handleOnPress = (path: IMenuItem) => {
+    if (path.title === "Log out") {
+      console.log(path);
+      logOut();
+      return router.replace(`/(auth)`);
+    }
   };
   return (
     <View style={[styles.card, containerStyle]}>
@@ -43,7 +50,7 @@ const SectionedListCard: React.FC<Props> = ({
           key={index}
           style={styles.row}
           activeOpacity={0.7}
-          onPress={() => handleOnPress(item.path)}
+          onPress={() => handleOnPress(item)}
         >
           <View style={styles.iconWrapper}>
             <Image source={item.icon} style={styles.icon} />

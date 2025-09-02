@@ -21,7 +21,8 @@ export default function EmailVerification() {
     setMessage("Sending OTP...");
     setLoading(true);
     try {
-      setUser({ email });
+      const previousData = user;
+      
       await new Promise((resolve) => setTimeout(resolve, 2000));
       setOtpSent(true);
     } catch (error) {

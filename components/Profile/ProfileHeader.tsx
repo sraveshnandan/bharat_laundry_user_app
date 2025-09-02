@@ -49,6 +49,7 @@ const styles = StyleSheet.create({
     padding: RFValue(10),
     flexDirection: "row",
     justifyContent: "space-between",
+    marginTop: RFValue(10),
   },
   shadow: {
     elevation: 4,
@@ -74,15 +75,15 @@ const styles = StyleSheet.create({
   },
   imageContainer: {},
   image: {
-    width: RFValue(70),
-    height: RFValue(70),
+    width: RFValue(60),
+    height: RFValue(60),
     borderRadius: RFValue(100),
     backgroundColor: Colors.Secondary,
     justifyContent: "center",
     alignItems: "center",
   },
   name: {
-    fontSize: RFValue(26),
+    fontSize: RFValue(20),
     fontWeight: "700",
     color: Colors.Text,
   },
