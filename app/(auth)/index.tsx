@@ -1,7 +1,9 @@
 import LanguageModel from "@/components/models/LanguageModel";
 import CustomSeparator from "@/components/ui/CustomSeperator";
+import LoadingAlert from "@/components/ui/LoadingAlert";
 import { Colors } from "@/constants/Colors";
 import { hairLineWidth, hp } from "@/constants/Scaling";
+import { sendOtp } from "@/services/user/user.services";
 import { useAuthStore } from "@/store/authStore";
 import { Entypo, Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -24,17 +26,32 @@ const SignInPage = () => {
 
   const [phone, setPhone] = useState<string>("");
   const { user, setUser } = useAuthStore();
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const handleSendOtp = () => {
+  const handleSendOtp = async () => {
     if (phone.length !== 10) {
       return Alert.alert(
         "Invalid Phone Number",
         "Please enter a valid phone number"
       );
     }
-    setUser({ phone, _id: "1234567890" });
+
+    // console.log(first);
+    setUser({ phone } as any);
     // Send OTP Logic
-    return router.navigate(`/(auth)/otpVerification?phone=${phone}`);
+    try {
+      setLoading(true);
+      const res = await sendOtp(phone);
+      if (res.success) {
+        return router.navigate(`/(auth)/otpVerification?phone=${phone}`);
+      } else {
+        Alert.alert("Error", res);
+      }
+    } catch (error) {
+    } finally {
+      setLoading(false);
+      setPhone("");
+    }
   };
 
   const handleGoogleSignIn = () => {
@@ -48,18 +65,23 @@ const SignInPage = () => {
 
   useEffect(() => {
     if (phone?.length === 10) {
-      return handleSendOtp();
+      handleSendOtp();
     }
+
+    () => {};
   }, [phone]);
 
   useEffect(() => {
-    if (user?.email) {
+    if (user?.id) {
       return router.replace(`/(tabs)/Laundry`);
     }
   }, [user?.email]);
 
   return (
     <KeyboardAvoidingView style={styles.container}>
+      {/* loading model  */}
+
+      <LoadingAlert loading={loading} text="Please wait..." />
       {/* top header  */}
       <View style={styles.topView}>
         {/* top CTA  */}
@@ -158,6 +180,7 @@ const SignInPage = () => {
 
               {phone.length === 10 && (
                 <TouchableOpacity
+                  disabled={loading}
                   onPress={() => handleSendOtp()}
                   style={styles.fwdbtn}
                 >
@@ -259,7 +282,7 @@ const styles = StyleSheet.create({
   skipBtn: {
     color: Colors.White,
     fontWeight: "500",
-    fontSize: RFValue(18),
+    fontSize: RFValue(16),
   },
   midContainer: {
     width: "80%",
@@ -367,7 +390,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     overflow: "hidden",
   },
-
   overlayImg: {
     position: "absolute",
     zIndex: 0,

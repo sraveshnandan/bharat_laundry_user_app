@@ -2,6 +2,7 @@ import SectionedListCard from "@/components/Profile/MenuList";
 import ProfileHeader from "@/components/Profile/ProfileHeader";
 import { Colors } from "@/constants/Colors";
 import { Profile1Menu, Profile2Menu } from "@/constants/Data";
+import { useAuthStore } from "@/store/authStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
@@ -10,6 +11,7 @@ import { RFPercentage, RFValue } from "react-native-responsive-fontsize";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Profile = () => {
+  const { user } = useAuthStore();
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView

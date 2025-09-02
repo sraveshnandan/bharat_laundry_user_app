@@ -27,9 +27,11 @@ const HomeHeader: FC<HomeHeaderProp> = ({ user }) => {
             color={Colors.Primary}
             size={RFValue(34)}
           />
-          <View>
+          <TouchableOpacity
+            onPress={() => router.push(`/(auth)/AddressScreen`)}
+          >
             <Text numberOfLines={1} style={styles.addressText}>
-              NH32, Bihar Sharif, Nalanda, 803101
+              {user?.addresses[0]?.city || "Your home"}
               <Ionicons
                 name="chevron-down"
                 color={Colors.Grey}
@@ -37,16 +39,26 @@ const HomeHeader: FC<HomeHeaderProp> = ({ user }) => {
               />
             </Text>
             <Text numberOfLines={1} style={styles.addressSubText}>
-              Bihar Sharif, Nalanda,803101
+              {user?.addresses.length ? (
+                <>
+                  {user?.addresses[0]?.city || "your city"}{" "}
+                  {user?.addresses[0]?.state || "Your state"}{" "}
+                  {user?.addresses[0]?.postalCode || "Your postal code"}
+                </>
+              ) : (
+                <Text>Add your home address</Text>
+              )}
             </Text>
-          </View>
+          </TouchableOpacity>
         </View>
 
         <TouchableOpacity
           style={styles.profileBtn}
           onPress={handleProfileBtnPress}
         >
-          <Text style={styles.profileBtnText}>{user?.name || "U"}</Text>
+          <Text style={styles.profileBtnText}>
+            {user?.name.split("")[0] || "U"}
+          </Text>
         </TouchableOpacity>
       </View>
 

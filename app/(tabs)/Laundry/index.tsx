@@ -2,6 +2,7 @@ import BannerSection from "@/components/laundry/BannerSection";
 import HomeHeader from "@/components/laundry/HomeHeader";
 import ServicesSection from "@/components/laundry/ServicesSection";
 import { Colors } from "@/constants/Colors";
+import { useAuthStore } from "@/store/authStore";
 import { setStatusBarBackgroundColor } from "expo-status-bar";
 import React, { useLayoutEffect } from "react";
 import { ScrollView, StyleSheet } from "react-native";
@@ -11,10 +12,13 @@ const MainHomeScreen = () => {
   useLayoutEffect(() => {
     setStatusBarBackgroundColor(Colors.Ascent1);
   }, []);
+
+  const { user } = useAuthStore();
+
   return (
     <SafeAreaView>
       <ScrollView>
-        <HomeHeader />
+        <HomeHeader user={user!} />
         <BannerSection />
         <ServicesSection />
       </ScrollView>

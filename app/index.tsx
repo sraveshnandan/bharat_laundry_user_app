@@ -13,7 +13,6 @@ import { RFValue } from "react-native-responsive-fontsize";
 
 const MainScreen = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
   const translateY = useSharedValue(400);
   useEffect(() => {
     setTimeout(() => {
@@ -23,6 +22,7 @@ const MainScreen = () => {
     setTimeout(() => {
       return router.replace("/(auth)");
     }, 3000);
+ 
   }, []);
 
   const animatedFooterStyle = useAnimatedStyle(() => ({

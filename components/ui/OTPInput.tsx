@@ -12,10 +12,8 @@ export const OtpInput: React.FC<OtpInputProps> = ({ onComplete, value }) => {
     undefined,
     undefined,
     undefined,
-    undefined,
-    undefined,
   ]);
-  const [otp, setOtp] = useState(Array(6).fill(""));
+  const [otp, setOtp] = useState(Array(4).fill(""));
 
   const handleChange = (text: string, index: number) => {
     if (!/^\d*$/.test(text)) return; // only digits

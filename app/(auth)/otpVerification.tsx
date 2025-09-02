@@ -1,10 +1,13 @@
+import LoadingAlert from "@/components/ui/LoadingAlert";
 import { LoadingOverlay } from "@/components/ui/LoadingOverLay";
 import { OtpInput } from "@/components/ui/OTPInput";
 import { Colors } from "@/constants/Colors";
+import { VerifyOtp } from "@/services/user/user.services";
 import { useAuthStore } from "@/store/authStore";
+import { token_storage } from "@/store/storage";
 import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import React, { useEffect, useLayoutEffect, useState } from "react";
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, StyleSheet, Text, View } from "react-native";
 import { RFPercentage, RFValue } from "react-native-responsive-fontsize";
 
 const OTPVerificationScreen = () => {
@@ -21,25 +24,30 @@ const OTPVerificationScreen = () => {
     console.log("Verifying OTP:", otp);
     setLoading(true);
     try {
-      // Simulate API call
-
       const data = {
-        userId: user?._id,
-        otp: otp,
+        otp: Number(otp),
+        phone: user?.phone!,
       };
-      const res = await new Promise((resolve, reject) =>
-        setTimeout(() => {
-          const isSuccess = user?._id === "1234567890" && otp === "123456";
-          isSuccess
-            ? resolve(true)
-            : reject(new Error("OTP verification failed"));
-        }, 2000)
-      );
-      if (res) {
-        return router.replace(`/(auth)/emailVerification`);
+
+      const res = await VerifyOtp(data);
+
+      if (res.success) {
+        // signIn successful
+        const { tokens, user } = res;
+        token_storage.set("access_token", tokens.access_token);
+        token_storage.set("refresh_token", tokens.refresh_token);
+        console.log("otp verify res", JSON.stringify(res, null, 2));
+        return router.replace(`/(auth)/profileDetails`);
+      } else {
+        Alert.alert("Error", "Failed to verify OTP. Please try again.", [
+          {
+            text: "OK",
+            onPress: () => {
+              setOtp("");
+            },
+          },
+        ]);
       }
-      console.log(res);
-      console.log("OTP verified successfully");
     } catch (error) {
       console.error("Error verifying OTP:", error);
       Alert.alert("Error", "Failed to verify OTP. Please try again.", [
@@ -58,23 +66,19 @@ const OTPVerificationScreen = () => {
   };
 
   useLayoutEffect(() => {
-    navigation.setOptions({
-      headerRight: () => (
-        <TouchableOpacity onPress={() => router.replace(`/(auth)`)}>
-          <Text style={styles.title}>Skip</Text>
-        </TouchableOpacity>
-      ),
-    });
+    navigation.setOptions({});
   }, [navigation]);
 
   useEffect(() => {
-    if (otp.length === 6) {
+    if (otp.length === 4) {
       handleOtpVerification(otp);
     }
   }, [otp]);
 
   return (
     <View style={styles.container}>
+      {/* loading spinner */}
+      <LoadingAlert loading={loading} text="Verifying OTP" />
       <View>
         <Text style={styles.title}>We have sent a verification code to</Text>
         <Text style={styles.title}>+91 {phone}</Text>

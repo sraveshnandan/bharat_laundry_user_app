@@ -1,18 +1,39 @@
 export interface IUser {
-  _id?: string;
+  id?: string;
   name?: string;
   email?: string;
-  phone?: string;
-  avatar?: {
-    public_id?: string;
-    url?: string;
-  };
-  phoneVerified?: boolean;
-  address?: string;
-  createdAt?: string;
-  updatedAt?: string;
+  phone: string;
+  avatar?: ImageData;
+  isPhoneVerified: boolean;
+  role: string;
+  gender?: string;
+  addresses: IAddress[];
+  createdAt: Date;
+  updatedAt: Date;
 }
 
+export interface IAddress {
+  id: string;
+  street: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  latitude: number;
+  longitude: number;
+  isDefault: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  userId: IUser | string;
+}
+
+export interface IAddressPayload {
+  street: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  latitude: number;
+  longitude: number;
+}
 export interface IBanner {
   _id?: string;
   title: string;
@@ -38,4 +59,23 @@ export interface IService {
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+export interface UpdateProfilePayload {
+  name: string;
+  email: number;
+  gender: string;
+  avatar: ImageData;
+}
+
+export interface ImageData {
+  public_id: string;
+  url: string;
+}
+
+export interface IMenuItem {
+  title: string;
+  icon: any;
+  path: string;
+  end?: boolean;
 }
